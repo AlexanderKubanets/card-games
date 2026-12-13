@@ -1,0 +1,195 @@
+.durak-view-toggle { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.durak-view-toggle .button { min-height: 34px; padding: 5px 13px; font-size: .79rem; }
+.durak-view-toggle .button[aria-pressed="true"] { border-color: var(--gold-deep); background: #394b35; }
+
+.durak-game {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(10px, 2vw, 22px) 0;
+  border: 1px solid #ffffff20;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 25%, #234235 0%, #142e25 55%, #10241d 100%);
+}
+
+main:has(.durak-game) .room-head { padding-block: 13px 10px; }
+main:has(.durak-game) .room-head h1 { font-size: clamp(2rem, 4vw, 2.65rem); }
+html:has(.durak-game) { overflow-anchor: none; scrollbar-gutter: stable; }
+.durak-turn {
+  height: 1.55em;
+  padding-inline: 12px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.durak-arena {
+  --arena-width: 680px;
+  --felt-height: 292px;
+  --rim: 7px;
+  position: relative;
+  width: min(100%, var(--arena-width));
+  margin-inline: auto;
+  padding: 46px min(11%, 88px) 37px;
+}
+.durak-arena[data-player-count="3"] { --arena-width: 760px; --felt-height: 302px; }
+.durak-arena[data-player-count="4"] { --arena-width: 850px; --felt-height: 318px; }
+.durak-arena[data-player-count="5"] { --arena-width: 946px; --felt-height: 330px; }
+.durak-arena[data-player-count="6"] { --arena-width: 1030px; --felt-height: 346px; }
+
+.durak-felt {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / clamp(70px, 15%, 104px) minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  height: var(--felt-height);
+  padding: 18px clamp(23px, 6%, 45px);
+  border: var(--rim) solid #73513b;
+  border-radius: clamp(60px, 13vw, 137px);
+  background: repeating-linear-gradient(45deg, #0000000c 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 45% 36%, #317157, #1d4e3b 80%);
+  box-shadow: 0 4px 0 #493326, 0 12px 21px #071811ce, inset 0 0 0 2px #c5a4758c, inset 0 0 22px #0e2c22a0;
+}
+.durak-felt-header { grid-column: 1 / -1; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.durak-felt-header h2 { font-size: clamp(1.05rem, 3.2vw, 1.55rem); }
+.durak-felt-header p { color: #e6d5aa; font-size: .79rem; }
+.durak-roles { grid-column: 1 / -1; display: flex; justify-content: center; gap: 12px; text-align: center; }
+.durak-roles span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.durak-deck { display: grid; gap: 2px; justify-items: start; text-align: start; }
+.durak-deck-cards { position: relative; display: grid; place-items: start; padding: 0 0 17px 7px; }
+.durak-deck-caption { color: #fae3b3; font-weight: 650; font-size: .76rem; }
+.durak-deck .field-hint { font-size: .69rem; }
+.durak-deck .playing-card { width: clamp(32px, 6vw, 56px); font-size: clamp(1.05rem, 3vw, 1.5rem); border-radius: 5px; }
+.durak-trump { grid-area: 1 / 1; transform: translate(-10%, 18%) rotate(-18deg); }
+.durak-deck-stack { grid-area: 1 / 1; display: grid; grid-auto-columns: min-content; transform: translate(32%, -8%) rotate(9deg); }
+.durak-deck-stack .playing-card { grid-area: 1 / 1; }
+.durak-deck-stack .playing-card:nth-child(2) { transform: translate(1px, -2px); }
+.durak-deck-stack .playing-card:nth-child(3) { transform: translate(2px, -4px); }
+.durak-deck-stack .playing-card:nth-child(4) { transform: translate(3px, -6px); }
+.durak-deck-stack .playing-card:nth-child(5) { transform: translate(4px, -8px); }
+.durak-play-area { min-width: 0; height: 100%; display: grid; place-items: center; text-align: center; }
+.durak-play-area > p { font-size: .84rem; }
+.durak-pairs {
+  display: grid;
+  width: min(100%, 292px);
+  height: 100%;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  justify-items: center;
+}
+.durak-pair {
+  display: grid;
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+  width: min(100%, 74px);
+}
+.durak-pair .playing-card {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  font-size: clamp(.85rem, 3vw, 1.65rem);
+}
+.durak-attack { display: grid; justify-items: center; grid-area: 1 / 1 / 7 / 7; }
+.durak-cover { display: grid; justify-items: center; grid-area: 3 / 3 / 9 / 9; transform: rotate(6deg); }
+[data-table-card][data-flying] { visibility: hidden; }
+
+.durak-seats { display: block; position: absolute; inset: 0; pointer-events: none; }
+.durak-seats .seat {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: min(28%, 160px);
+  min-height: 0;
+  padding: 5px 8px;
+  gap: 6px;
+  border-radius: 11px;
+  background: #102a22;
+  box-shadow: 0 5px 10px #091a16aa;
+}
+.durak-seats .seat--turn { border-color: var(--gold); box-shadow: 0 0 0 2px #f0c77b32, 0 5px 12px #091a16aa; }
+.durak-seats .seat-avatar { width: 1.85rem; height: 1.85rem; }
+.durak-seats .seat-name, .durak-seats .seat-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.durak-seats .seat-name { font-size: .87rem; }
+.durak-seats .seat-meta { font-size: .67rem; line-height: 1.15; }
+.durak-seats [data-position^="top"] { top: 0; left: 50%; transform: translateX(-50%); }
+.durak-seats [data-position="top-left"] { left: 28%; }
+.durak-seats [data-position="top-right"] { left: 72%; }
+.durak-seats [data-position="left"] { top: 53%; left: 0; transform: translateY(-50%); }
+.durak-seats [data-position="right"] { top: 53%; right: 0; transform: translateY(-50%); }
+.durak-seats [data-position="self"] { bottom: 0; left: 50%; transform: translateX(-50%); border-color: #9c8057; }
+.durak-seats [data-position="self"].seat--turn { border-color: var(--gold); }
+.durak-opponent-cards { display: flex; position: absolute; top: 89%; right: 7%; z-index: -1; transform: rotate(7deg); }
+.durak-opponent-cards .playing-card { width: 17px; padding: 2px; border-radius: 3px; font-size: .45rem; }
+.durak-opponent-cards .playing-card + .playing-card { margin-left: -10px; }
+
+.durak-hand { display: grid; min-width: 0; gap: 8px; justify-items: center; padding: 0 12px; text-align: center; }
+.durak-hand h2 { font-size: 1.06rem; }
+.durak-hand-row { justify-content: center; width: fit-content; max-width: 100%; min-height: 50px; }
+.durak-hand-card { display: grid; position: relative; touch-action: none; user-select: none; }
+.durak-hand-face { display: grid; }
+.durak-hand-card .playing-card { width: clamp(33px, 10.1vw, 67px); touch-action: none; cursor: grab; }
+.durak-hand-card[data-playable="false"]:not([data-dragging="true"]) .playing-card { filter: brightness(.86); }
+.durak-hand-card[data-dragging="true"] { z-index: 3; }
+.durak-hand-card[data-dragging="true"] .playing-card { cursor: grabbing; box-shadow: 0 8px 19px #061910c5; }
+.durak-actions { justify-content: center; min-height: 44px; padding-inline: 12px; }
+
+.durak-flights { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.durak-flight {
+  position: absolute;
+  display: flex;
+  animation: durak-fly 330ms cubic-bezier(.17, .7, .27, 1) both;
+}
+.durak-flight .playing-card { width: clamp(28px, 6vw, 49px); font-size: clamp(.9rem, 3vw, 1.25rem); }
+.durak-flight[data-flight="play"] { animation-name: durak-play; }
+.durak-flight[data-flight="play"][data-landing="false"] { animation-name: durak-play-and-clear; }
+.durak-flight[data-flight="play"] .playing-card {
+  width: var(--flight-width, clamp(28px, 6vw, 49px));
+  font-size: clamp(.85rem, 3vw, 1.65rem);
+}
+@keyframes durak-play {
+  from {
+    transform: translate(calc(var(--flight-x) - 50%), calc(var(--flight-y) - 50%))
+      rotate(var(--launch-angle)) scale(var(--flight-scale, .8));
+  }
+  to { transform: translate(-50%, -50%) rotate(var(--flight-angle, 0deg)); }
+}
+@keyframes durak-play-and-clear {
+  0% { transform: translate(calc(var(--flight-x) - 50%), calc(var(--flight-y) - 50%)) rotate(var(--launch-angle)); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%); }
+}
+@keyframes durak-fly {
+  0% { opacity: 0; transform: translate(calc(var(--flight-x) - 50%), calc(var(--flight-y) - 50%)) rotate(-17deg) scale(.8); }
+  16% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(2deg) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .durak-arena { --rim: 5px; padding: 44px 7px 40px; }
+  .durak-felt { padding: 14px clamp(12px, 4vw, 24px); border-radius: 60px; }
+  .durak-seats .seat { grid-template-columns: 1.45rem minmax(0, 1fr); max-width: 32%; }
+  .durak-seats .seat-avatar { width: 1.45rem; height: 1.45rem; font-size: .9rem; }
+  .durak-seats .seat-name { font-size: .75rem; }
+  .durak-seats .seat-meta { font-size: .61rem; }
+  .durak-seats [data-position="top-left"] { left: 17%; }
+  .durak-seats [data-position="top-right"] { left: 83%; }
+  .durak-seats [data-position="left"] { top: auto; bottom: 6px; left: 2%; transform: none; }
+  .durak-seats [data-position="right"] { top: auto; bottom: 6px; right: 2%; transform: none; }
+  .durak-seats [data-position="left"] .durak-opponent-cards,
+  .durak-seats [data-position="right"] .durak-opponent-cards { top: auto; bottom: 90%; }
+}
+
+@media (max-width: 420px) {
+  .durak-felt { grid-template-columns: 56px minmax(0, 1fr); gap: 5px; border-radius: 47px; }
+  .durak-roles { font-size: .68rem; }
+  .durak-hand-row { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .durak-flight { opacity: 0; animation-duration: 1ms; animation-delay: 0ms !important; }
+  [data-table-card][data-flying] { visibility: visible; }
+}

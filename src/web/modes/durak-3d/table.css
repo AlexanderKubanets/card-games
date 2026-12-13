@@ -1,0 +1,88 @@
+.durak-three { display: grid; gap: 9px; min-width: 0; }
+.durak-three-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(470px, calc(100dvh - 190px), 790px);
+  overflow: hidden;
+  border: 1px solid #d2b27961;
+  border-radius: 21px;
+  background: #1b2621;
+  box-shadow: 0 18px 37px #06120d66;
+}
+.durak-three-canvas { position: absolute; inset: 0; touch-action: none; user-select: none; cursor: grab; }
+.durak-three-canvas:active { cursor: grabbing; }
+.durak-three-canvas:focus-visible { outline-offset: -4px; }
+.durak-three-canvas canvas { display: block; width: 100%; height: 100%; }
+.durak-three-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 8px 11px;
+  border: 1px solid #ecd1a340;
+  border-radius: 12px;
+  background: #192620ec;
+  pointer-events: none;
+}
+.durak-three-turn {
+  color: #ffda92;
+  font-weight: 720;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.durak-three-counters { display: flex; flex-wrap: wrap; gap: 3px 12px; color: var(--muted); font-size: .76rem; }
+.durak-three-counters b { color: #fff1d2; }
+.durak-three-camera {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 57%;
+  gap: 5px;
+  pointer-events: none;
+}
+.durak-three-camera .button {
+  display: block;
+  min-height: 34px;
+  max-width: 140px;
+  overflow: hidden;
+  padding: 5px 8px;
+  border-color: #ebc88e48;
+  background: #182820ed;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .75rem;
+  pointer-events: auto;
+}
+.durak-three-camera .button[aria-pressed="true"] { border-color: var(--gold-deep); }
+.durak-three-camera b { color: var(--gold); }
+.durak-three-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  left: 12px;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.durak-three-actions .button { pointer-events: auto; }
+.durak-three-cards { color: var(--muted); font-size: .82rem; }
+.durak-three-cards summary { cursor: pointer; min-height: 32px; }
+.durak-three-cards .action-row { margin-bottom: 6px; }
+.durak-three-cards .button { min-height: 34px; padding: 4px 9px; }
+main:has(.durak-three) .room-head { padding-block: 13px 10px; }
+main:has(.durak-three) .room-head h1 { font-size: clamp(2rem, 3vw, 2.65rem); }
+
+@media (max-width: 810px) {
+  .durak-three-stage { min-height: 480px; border-radius: 15px; }
+  .durak-three-camera { top: 79px; right: 10px; left: 10px; max-width: none; justify-content: flex-start; }
+  .durak-three-hud { top: 8px; left: 10px; max-width: calc(100% - 20px); }
+  .durak-three-actions { top: 166px; bottom: auto; }
+}
+
+@media (max-width: 410px) {
+  .durak-three-counters { gap: 2px 6px; font-size: .68rem; }
+  .durak-three-camera .button { min-height: 33px; max-width: 100px; }
+}

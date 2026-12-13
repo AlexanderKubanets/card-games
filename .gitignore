@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+.backend-tools/
+.superpowers/
+playwright-report/
+test-results/
+
+desktop.ini
